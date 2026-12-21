@@ -79,9 +79,6 @@ sub after_release {
     my $self = shift;
     my $git  = $self->git;
 
-    # requires git 2.4.1; see "git push --follow-tags"
-    $git->config('push.followTags', 'true');
-
     # push everything on remote branch
     for my $remote ( @{ $self->push_to } ) {
       $self->log("pushing to $remote");
@@ -96,9 +93,9 @@ sub after_release {
         }
         push @remote, $branch;
       }
-      # push.followTags is set, so this also pushes the release tag that was
+      # with --follow-tags, also pushes the release tag that was
       # likely just created by [Git::Tag]
-      $self->log_debug($_) for $git->push( @remote );
+      $self->log_debug($_) for $git->push( { 'follow-tags' => 1 }, @remote );
     }
 }
 
