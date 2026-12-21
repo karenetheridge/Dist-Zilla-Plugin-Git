@@ -15,7 +15,8 @@ use namespace::autoclean;
 with 'Dist::Zilla::Role::BeforeRelease',
     'Dist::Zilla::Role::AfterRelease';
 with 'Dist::Zilla::Role::Git::Repo',
-    'Dist::Zilla::Role::GitConfig';
+    'Dist::Zilla::Role::GitConfig',
+    'Dist::Zilla::Role::Git::StringFormatter';
 
 sub mvp_multivalue_args { qw(push_to) }
 

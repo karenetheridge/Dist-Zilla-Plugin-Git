@@ -11,15 +11,10 @@ use Moose;
 use Types::Standard qw{ Str Bool};
 use namespace::autoclean;
 
-sub _git_config_mapping { +{
-   changelog => '%{changelog}s',
-} }
-
 # -- attributes
 
 has tag_format  => ( is => 'ro', isa=>Str, default => 'v%V' );
 has tag_message => ( is => 'ro', isa=>Str, default => 'v%V' );
-has changelog   => ( is => 'ro', isa=>Str, default => 'Changes' );
 has branch => ( is => 'ro', isa=>Str, predicate=>'has_branch' );
 has signed => ( is => 'ro', isa=>Bool, default=>0 );
 
@@ -57,7 +52,7 @@ around dump_config => sub
     my $config = $self->$orig;
 
     $config->{+__PACKAGE__} = {
-        (map +($_ => $self->$_), qw(tag_format tag_message changelog branch tag)),
+        (map +($_ => $self->$_), qw(tag_format tag_message branch tag)),
         signed => $self->signed ? 1 : 0,
         blessed($self) ne __PACKAGE__ ? ( version => $VERSION ) : (),
     };

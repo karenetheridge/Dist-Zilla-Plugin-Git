@@ -21,10 +21,6 @@ with 'Dist::Zilla::Role::Git::DirtyFiles';
 with 'Dist::Zilla::Role::Git::StringFormatter';
 with 'Dist::Zilla::Role::GitConfig';
 
-sub _git_config_mapping { +{
-   changelog => '%{changelog}s',
-} }
-
 # -- attributes
 
 has commit_msg => ( is => 'ro', isa=>Str, default => 'v%V%n%n%c' );

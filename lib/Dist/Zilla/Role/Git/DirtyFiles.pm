@@ -100,6 +100,17 @@ around dump_config => sub
     return $config;
 };
 
+sub _git_config_mapping { +{} }
+around _git_config_mapping => sub {
+  my $orig = shift;
+  my $self = shift;
+  my $mapping = $self->$orig(@_);
+  return {
+    changelog => '%{changelog}s',
+    %$mapping,
+  };
+};
+
 =method list_dirty_files
 
   my @dirty = $plugin->list_dirty_files($git, $listAllowed);
