@@ -149,7 +149,8 @@ override gather_files => sub {
   my $prefix = $self->prefix;
 
   # Loop over files reported by git ls-files
-  for my $filename (uniq $git->ls_files(@opts)) {
+  my @files = $git->ls_files({'-c' => 'core.quotePath=false'}, @opts);
+  for my $filename (@files) {
     # $file is a Path::Tiny relative to $root
     my $file = Path::Tiny::path($filename);
 
