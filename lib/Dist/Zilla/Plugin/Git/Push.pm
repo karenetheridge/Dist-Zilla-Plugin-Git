@@ -85,8 +85,8 @@ sub after_release {
 
     # push everything on remote branch
     for my $remote ( @{ $self->push_to } ) {
-      $self->log("pushing to $remote");
-      my @remote = split(/\s+/,$remote);
+      my @remote = split(/\s+/, $self->_format_string($remote));
+      $self->log("pushing to @remote");
       if (@remote == 1) {
         # Newer versions of Git may not push the current branch automatically.
         # Append the current branch since the remote didn't specify a branch.
@@ -136,6 +136,8 @@ The plugin accepts the following options:
 
 push_to - the name of the a remote to push to. The default is F<origin>.
 This may be specified multiple times to push to multiple repositories.
+This can use the L<formatting codes|Dist::Zilla::Role::Git::StringFormatter/DESCRIPTION>
+documented im L<Dist::Zilla::Role::Git::StringFormatter>.
 
 =item *
 
