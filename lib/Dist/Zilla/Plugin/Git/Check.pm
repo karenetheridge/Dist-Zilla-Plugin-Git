@@ -21,10 +21,6 @@ has build_warnings => ( is=>'ro', isa => Bool, default => 0 );
 
 has untracked_files => ( is=>'ro', isa => Enum([qw(die warn ignore)]), default => 'die' );
 
-sub _git_config_mapping { +{
-   changelog => '%{changelog}s',
-} }
-
 # -- public methods
 
 around dump_config => sub

@@ -8,9 +8,6 @@ package Dist::Zilla::Plugin::Git::CommitBuild;
 our $VERSION = '2.053';
 
 use Git::Wrapper 0.021 ();      # need -STDIN
-use IPC::Open3;
-use IPC::System::Simple; # required for Fatalised/autodying system
-use File::chdir;
 use File::Spec::Functions qw/ rel2abs catfile /;
 use File::Temp;
 use Moose;

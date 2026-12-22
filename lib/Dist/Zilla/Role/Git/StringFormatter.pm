@@ -13,7 +13,7 @@ use List::Util qw{ first };
 use Moose::Role;
 use Types::Standard qw{ Str };
 
-requires qw(changelog log zilla);
+requires qw(log zilla);
 
 use String::Formatter method_stringf => {
   -as => '_format_string_sub',
@@ -31,10 +31,25 @@ use String::Formatter method_stringf => {
   },
 };
 
+sub _git_config_mapping { +{} }
+around _git_config_mapping => sub {
+  my $orig = shift;
+  my $self = shift;
+  my $mapping = $self->$orig(@_);
+  return {
+    changelog => '%{changelog}s',
+    %$mapping,
+  };
+};
+
 =attr changelog
 
 The filename of your F<Changes> file.  (Must be provided by the class
 that consumes this role.)
+
+=cut
+
+has changelog   => ( is => 'ro', isa=>Str, default => 'Changes' );
 
 =attr time_zone
 
@@ -52,6 +67,7 @@ around dump_config => sub
     my $config = $self->$orig;
     $config->{+__PACKAGE__} = {
         time_zone => $self->time_zone,
+        changelog => $self->changelog,
     };
 
     return $config;
